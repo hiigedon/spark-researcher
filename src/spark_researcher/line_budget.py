@@ -23,7 +23,7 @@ def build_line_budget(repo_root: Path) -> dict[str, object]:
         if not root.exists():
             continue
         for path in sorted(root.rglob("*")):
-            ignored_part = any(part in IGNORED_PARTS or part.endswith(".egg-info") for part in path.parts)
+            ignored_part = any(part in IGNORED_PARTS or part.endswith(".egg-info") for part in path.relative_to(repo_root).parts)
             generated_doc = path.parent.name == "beliefs"
             if path.is_file() and not ignored_part and not generated_doc and path.name not in IGNORED_FILE_NAMES:
                 lines = count_lines(path)

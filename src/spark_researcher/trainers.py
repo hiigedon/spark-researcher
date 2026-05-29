@@ -89,7 +89,7 @@ def run_trainer(spec: TrainerSpec, project_root: Path, runtime_root: Path, *, dr
     updated = {
         "name": spec.name,
         "example_count": example_count,
-        "compiled_example_count": min(example_count, spec.max_examples),
+        "compiled_example_count": example_count,
         "compile_count": int(state.get("compile_count", 0)) + (1 if process.returncode == 0 else 0),
         "last_seen_at": now_iso(),
         "last_status": "ok" if process.returncode == 0 else "failed",
